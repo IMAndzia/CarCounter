@@ -1,0 +1,19 @@
+Performance Evaluation Metrics
+------------------------------
+Object Detection
+1. IoU - to measure the localization
+Intersection Over Union: it tells us how close the predicted bounding box is to the ground truth. 
+It is a value between 0-> 1. 
+If the boxes overlap then its a perfect detection with an IoU of 1. 
+If the boxes have some overlap then the values are between 0-> 1 depending on how much they overlap.
+If there is no overlap then IoU is 0.
+
+
+IoU = Area of Intersection/Area of Union of bounding boxes
+
+Average Precision:
+1. Confusion Matrix
+2. Precision
+3. Recall
+
+2. mAP - classification

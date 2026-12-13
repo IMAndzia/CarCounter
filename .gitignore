@@ -1,0 +1,5 @@
+﻿*.pt
+*.mp4
+*.avi
+*.zip
+__pycache__/
