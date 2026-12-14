@@ -1,15 +1,16 @@
-# Real-Time Car Counter
+# Real-Time Car Counter & Vehicle Tracking Pipeline
 
-A computer vision project built in Python that detects, tracks, and counts vehicles crossing a designated line in video footage. 
-
-*Built while following Murtaza's Workshop's Object Detection 101 series, with custom environment configurations and model optimizations for CPU-only hardware.*
+A computer vision pipeline that detects, tracks, and counts passing vehicles across a predefined boundary line in traffic footage using **YOLOv8**, **SORT (Simple Online and Realtime Tracking)**, and **OpenCV**.
 
 ## Features
-* **Object Detection:** Uses YOLOv8 (`ultralytics`) to identify vehicles in video frames.
-* **Multi-Object Tracking:** Implements the SORT algorithm (`sort.py`) to assign persistent tracking IDs to moving cars.
-* **Region Masking & Counting:** Uses a custom mask (`mask.png`) to focus on the road area and increments the counter when a vehicle's center crosses the virtual counting line, displaying the live tally on a custom graphic overlay (`graphics.png`).
+- **Real-Time Vehicle Detection:** Uses Ultralytics `YOLOv8n` (optimized for CPU inference) to detect cars, trucks, buses, and motorbikes (`conf > 0.3`).
+- **Region of Interest (ROI) Masking:** Applies a binary mask (`mask.png`) to focus inference strictly on active traffic lanes and reduce false positives.
+- **Persistent Multi-Object Tracking:** Assigns unique tracking IDs to each vehicle across frames via the **SORT** algorithm (Kalman filters + Hungarian algorithm) so vehicles are never double-counted.
+- **Boundary Line Counter:** Logs and increments the live vehicle count (`graphics.png` overlay) as each tracked center point crosses the virtual trigger line (`limits = [400, 297, 673, 297]`).
+- **Deterministic Path Resolution & Clean Lifecycle:** Uses `pathlib.Path` anchored to `__file__` so assets resolve regardless of the terminal's current working directory, paired with frame validation and clean `q`-key exit handling.
 
 ## Tech Stack
-* **Language:** Python 
-* **Computer Vision & Detection:** OpenCV (`opencv-python`), `ultralytics` (YOLOv8), `cvzone`
-* **Tracking & Math:** `filterpy`, `scikit-image`, `numpy`
+- **Language:** Python 3.14
+- **Object Detection:** Ultralytics YOLOv8 (`yolov8n.pt`)
+- **Tracking:** SORT (`filterpy`, `scikit-image`, `lap` / `scipy`)
+- **Computer Vision & UI:** OpenCV (`opencv-python`), `cvzone`, `numpy`
